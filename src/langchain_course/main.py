@@ -1,10 +1,9 @@
 import os
+
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
-from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
-
-
+from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
@@ -20,23 +19,23 @@ summary_template = """given the information {information} about a person I want 
 1. a summary 
 2. two interesting facts about them"""
 
-summary_prompt_template = PromptTemplate(input_variables=["information"], template=summary_template)
+summary_prompt_template = PromptTemplate(
+    input_variables=["information"], template=summary_template
+)
 
 # llm = ChatOpenAI(
 #         model="gpt-5",
 #         temperature=0
 #     )
 
-llm = ChatOllama(
-        model="gemma3:270m",
-        temperature=0
-    )
+llm = ChatOllama(model="gemma3:270m", temperature=0)
 
 chain = summary_prompt_template | llm
-response= chain.invoke(input={"information": information})
+response = chain.invoke(input={"information": information})
 print(response.content)
 
-def main() -> None:    #print(os.environ.get("OPENAI_API_KEY"))
+
+def main() -> None:  # print(os.environ.get("OPENAI_API_KEY"))
     print("Hello from langchain-course!")
 
 
